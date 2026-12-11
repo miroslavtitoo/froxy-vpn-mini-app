@@ -1,0 +1,362 @@
+/* Native font files take precedence. The bundled subsets use the letterforms present in the supplied design. */
+@font-face {
+  font-family: "PP Neue Montreal";
+  src: local("PP Neue Montreal Medium"), local("PPNeueMontreal-Medium"), url("../assets/froxy/medium.woff2") format("woff2");
+  font-weight: 500; font-display: swap;
+}
+@font-face {
+  font-family: "PP Neue Montreal";
+  src: local("PP Neue Montreal Book"), local("PPNeueMontreal-Book"), url("../assets/froxy/book.woff2") format("woff2");
+  font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "SF Pro Reference";
+  src: local("SF Pro Text Regular"), local("SFProText-Regular"), local("SF Pro Regular"), url("../assets/froxy/text.woff2") format("woff2");
+  font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "Froxy Tabs";
+  src: local("PP Neue Montreal Medium"), local("PPNeueMontreal-Medium"), url("../assets/froxy/tabs.woff2") format("woff2");
+  font-weight: 500; font-display: swap;
+}
+:root {
+  --paper: #151515;
+  --panel: #212121;
+  --secondary: #383838;
+  --accent: #e1390f;
+  --muted: #c6c6c6;
+  --display: "PP Neue Montreal", system-ui, sans-serif;
+  --text: "SF Pro Reference", -apple-system, system-ui, sans-serif;
+  --font-body: var(--text); --safe-top: env(safe-area-inset-top,0px); --safe-right: env(safe-area-inset-right,0px);
+  --window-height: 100vh;
+  --height: var(--app-viewport, var(--window-height));
+  color-scheme: dark;
+  color: #fff;
+  background: #101010;
+  font: 400 14px/1.2 var(--text);
+  letter-spacing: -.03em;
+  -webkit-text-size-adjust: 100%;
+}
+@supports (height: 100dvh) { :root { --window-height: 100dvh; } }
+:root[data-mini-app] {
+  --height: min(var(--app-viewport, var(--window-height)), var(--keyboard-viewport, var(--window-height)));
+  background: var(--paper);
+}
+:root[data-mini-app]:not([data-fullscreen]) {
+  --height: min(var(--app-viewport, var(--window-height)), var(--tg-viewport-stable-height, var(--window-height)), var(--keyboard-viewport, var(--window-height)));
+}
+* { box-sizing: border-box; }
+body { margin: 0; height: var(--height); display: grid; place-items: center; }
+h1,h2,p,ul,dl,dd { margin: 0; }
+h1,h2,strong,b { font-weight: 500; }
+button,input,textarea,select { font: inherit; letter-spacing: inherit; }
+button,a { color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button { border: 0; background: none; cursor: pointer; }
+button:disabled { cursor: default; }
+a { text-decoration: none; }
+:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+[hidden] { display: none !important; }
+.app {
+  --safe-t: calc(max(env(safe-area-inset-top, 0px), var(--tg-safe-area-inset-top, 0px)) + var(--tg-content-safe-area-inset-top, 0px));
+  --safe-b: calc(max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px)) + var(--tg-content-safe-area-inset-bottom, 0px));
+  width: min(100%, 393px);
+  height: min(var(--height), 771px);
+  background: var(--paper);
+  position: relative; isolation: isolate; overflow: hidden;
+  container: app / size;
+  display: flex; flex-direction: column;
+  padding-inline: calc(max(env(safe-area-inset-left, 0px), var(--tg-safe-area-inset-left, 0px)) + var(--tg-content-safe-area-inset-left, 0px))
+                  calc(max(env(safe-area-inset-right, 0px), var(--tg-safe-area-inset-right, 0px)) + var(--tg-content-safe-area-inset-right, 0px));
+}
+@media (max-width: 600px) { .app { width: 100%; height: var(--height); } }
+body { grid-template-columns: minmax(0, 1fr); }
+:is([data-mobile-webview], [data-mini-app]) .app { width: 100%; height: var(--height); }
+#view {
+  flex: 1 1 0; overflow: auto; min-height: 0; outline: none; scrollbar-width: none;
+  --head: max(calc(var(--safe-t) + 12px), calc(clamp(38px, 8.15cqh, 63px) + min(var(--safe-t),47px)));
+  --panel-y: max(calc(var(--head) + 120px), calc(var(--head) + clamp(125px,21.4cqh,165px)));
+  --pad: clamp(12px, 4.07cqw, 20px);
+  --btn-h: clamp(50px, 7.8cqh, 60px);
+  --tile-h: clamp(88px, 15.57cqh, 120px);
+  --title-size: 40px;
+}
+#view::-webkit-scrollbar { display: none; }
+#view > section {
+  position: relative; isolation: isolate; min-height: 100%;
+  display: flex; flex-direction: column; padding: var(--head) var(--pad) 0;
+}
+[data-mini-app] #view > section { max-width: 480px; width: 100%; margin-inline: auto; }
+#view h1 {
+  font: 500 var(--title-size)/.9 var(--display);
+  letter-spacing: -.02em; text-align: center; overflow-wrap: anywhere;
+}
+#view header { text-align: center; }
+.setup-screen[data-step="0"] .setup-title { width: min(245px, 100%); margin-inline: auto; }
+#view header > p, .setup-description, .account-subtitle {
+  color: var(--muted); line-height: 1.2; margin-top: 11px; white-space: pre-line;
+}
+#navigation {
+  flex: 0 0 calc(clamp(65px, 10.63cqh, 82px) + var(--safe-b));
+  display: grid; grid-template-columns: repeat(4,1fr);
+  align-items: end; padding-bottom: var(--safe-b);
+  background: var(--paper); position: relative;
+}
+[data-mini-app] #navigation {
+  padding-inline: max(0px, calc((100% - 480px) / 2));
+  padding-bottom: var(--safe-b);
+}
+[data-keyboard] #navigation { display: none; }
+[data-keyboard] #view { scroll-padding-block: 12px; }
+[data-mini-app] :is(.promo-field input, .account-message textarea) { font-size: 16px; }
+.nav-item {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 4px; padding: 8px 0 4px; min-height: 57px;
+  color: white; opacity: .5;
+  font: 500 10px/13px "Froxy Tabs", var(--display); letter-spacing: -.1px;
+}
+.nav-item svg { width: 28px; height: 28px; }
+.nav-item[aria-current] { opacity: 1; }
+.shell-back, .account-back {
+  position: absolute; z-index: 2; top: calc(var(--safe-t) + 4px);
+  left: var(--pad, 16px); min-height: 34px; padding: 4px 0;
+  display: inline-flex; gap: 6px; align-items: center; color: #a0a0a0; font-size: 13px;
+}
+.shell-back { left: 16px; }
+[data-telegram=true] :is(.shell-back,.account-back) { display:none; }
+.account-back svg { width: 16px; height: 16px; }
+#toast {
+  position: absolute; z-index: 8; left: 50%; bottom: max(115px, 16cqh); transform: translate(-50%, 6px);
+  width: max-content; max-width: calc(100% - 44px); padding: 11px 16px; border-radius: 18px;
+  background: #333; color: white; text-align: center; box-shadow: 0 4px 24px #0005;
+  opacity: 0; transition: opacity .16s, transform .16s; pointer-events: none;
+}
+#toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+.clipboard-field { position: fixed; top: 0; left: -9999px; }
+.glass { background: var(--panel); }
+.light-button, .setup-sheet-primary { background: var(--accent); color: white; }
+.home-button,.setup-action,.account-action,.billing-btn,.entry-submit,.setup-sheet-primary {
+  width: 100%; min-height: var(--btn-h,60px); border-radius: 100px;
+  padding: 12px clamp(18px, 6.1cqw, 26px); display: flex; align-items: center; justify-content: space-between;
+  text-align: left; gap: 8px; font: 400 18px/1.2 var(--display); letter-spacing: -.01em;
+}
+.home-button strong,.billing-btn :is(.billing-display,b,strong) { font-weight: inherit; }
+.home-button.glass,.setup-action.glass,.account-action.glass,.billing-btn.glass { background: var(--secondary); }
+.home-button img,.setup-action > :is(img,svg),.account-action > svg { width: 24px; height: 24px; flex: none; }
+.home-actions,.setup-actions,.account-actions,.billing-footer,.checkout-actions { display: grid; gap: 5px; margin-top: auto; }
+.home-price,.account-action__date,.billing-totals { font-size: 14px; white-space: nowrap; }
+.home-price { font: 400 14px/1 "SF Pro Reference", var(--display); letter-spacing: -.03em; opacity: .6; }
+.home-expiring .home-price { font: 400 18px/1 var(--display); }
+#view > .home-screen { padding-top: max(calc(var(--safe-t) + 8px), calc(var(--head) - 15px)); }
+.home-heading .brand-mark,.entry-screen .brand-mark { width: 104px; height: 122px; display: block; margin-inline: auto; }
+.home-heading { margin: 0; }
+.home-middle { flex: 1 1 160px; min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.home-status { font: 500 18px/1.1 var(--display); letter-spacing: -.02em; }
+.home-date,.home-promo { margin-top: 4px; color: var(--muted); }
+.home-promo { text-decoration: underline; padding: 8px; }
+.art {
+  display: block; position: relative; flex: 1 1 140px; min-height: 90px;
+  width: 100%; pointer-events: none; overflow: hidden;
+}
+.art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.art { background: radial-gradient(ellipse 162px 155px at center, #ffffff12, transparent); }
+.art:not([data-painted])::before {
+  content: ""; position: absolute; inset: 0; background: var(--poster) center / min(100%,356px) auto no-repeat;
+}
+.art-planet { --poster: url("../assets/froxy/planet-source.webp"); }
+.art-lock { --poster: url("../assets/froxy/lock-source.webp"); }
+.art-beacon { --poster: url("../assets/froxy/beacon-source.webp"); }
+.setup-title { white-space: pre-line; }
+.setup-progress { display: flex; gap: 4px; justify-content: center; align-items: center; height: 16px; margin-top: auto; margin-bottom: 20px; }
+.setup-progress + .setup-actions { margin-top: 0; }
+.setup-progress span { height: 7px; width: 4px; border-radius: 3px; background: #888; }
+.setup-progress .is-current { height: 16px; background: #fff; }
+.device-grid,.region-card,.account-detail__content,.billing-method-content,.checkout-body {
+  margin-top: max(24px, calc(var(--panel-y) - var(--head) - var(--header-used, 68px)));
+}
+.device-grid,.account-grid,.referral-stats,.billing-plans {
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5px;
+}
+.devices-screen { --header-used: calc(var(--title-size) * 2.7); }
+.device-card,.account-tile,.stat-card,.billing-method,.account-payment {
+  height: var(--tile-h); border-radius: 20px; position: relative; padding: 16px;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+  background: var(--panel); text-align: left; font: 400 14px/1 var(--display); letter-spacing: -.02em;
+}
+.tile-art { position: absolute; top: 16px; right: 16px; width: 24px; height: 24px; background: url("../assets/froxy/tile-icons.svg") no-repeat; }
+.tile-history { background-position: -24px 0; }
+.tile-referral { background-position: -48px 0; }
+.tile-browser { background-position: -72px 0; }
+.tile-faq { background-position: -96px 0; }
+.tile-device { background-position: -120px 0; }
+.tile-ios { background-position: -144px 0; }
+.tile-android { background-position: -168px 0; }
+.tile-macos { background-position: -192px 0; }
+.tile-windows { background-position: -216px 0; }
+.region-card { --header-used: 81px; border-radius: 20px; background: var(--panel); text-align: center; padding: 30px 35px; }
+.region-card h2 { font: 500 14px/1.25 var(--display); text-transform: uppercase; }
+.region-card p { color: #aaa; max-width: 252px; margin: 9px auto 20px; }
+.region-link { color: #fa5832; border: 1px solid var(--accent); padding: 8px 15px; border-radius: 30px; }
+#view > .account-screen--profile { padding-top: max(calc(var(--safe-t) + 8px), calc(var(--head) - 20px)); }
+.account-avatar { display: block; width: min(118px,14cqh); height: min(118px,14cqh); border-radius: 50%; object-fit: cover; margin: 0 auto 20px; }
+.account-initials { display: grid; place-items: center; background: #383838; font: 500 36px var(--display); }
+.account-id { display: inline-flex; align-items: center; gap: 10px; color: #ccc; padding: 7px; margin-top: 10px; }
+.account-id svg { width: 14px; height: 14px; }
+.account-screen--profile .account-grid { margin-top: auto; }
+.account-screen--profile .account-actions { margin-top: clamp(10px,3.28cqh,28px); }
+.account-action__title { text-align: left; }
+.account-link__text { display: grid; gap: 5px; min-width: 0; }
+.account-link__text .account-action__title { font-size: 14px; }
+.account-link__url { font-family: var(--text); font-weight: 400; font-size: 11px; opacity: .8; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.account-screen--support .account-grid { margin-top: auto; margin-bottom: 5px; }
+.account-icon { width: 24px; height: 24px; --profile-icon-cutout: #212121; }
+.account-detail__content { display: flex; flex: 1; flex-direction: column; gap: 5px; min-width: 0; }
+.account-screen--history .account-title,.account-screen--referral .account-title { max-width: 280px; margin-inline: auto; }
+.account-screen--history { --header-used: 100px; }
+.account-screen--referral { --header-used: 117px; }
+.account-detail { padding-bottom: 12px; }
+.account-panel,.account-question,.checkout-summary,.billing-field,.billing-empty,.promo-field {
+  background: var(--panel); padding: 20px; border-radius: 20px;
+}
+.account-panel h2 { font-size: 18px; margin-bottom: 8px; }
+.account-panel p,.account-question p,.checkout-notice { color: var(--muted); }
+.account-question summary { display: flex; list-style: none; align-items: center; justify-content: space-between; cursor: pointer; }
+.account-question p { margin-top: 12px; }
+.account-message { display: grid; gap: 12px; }
+textarea,.promo-field input { border: 0; border-radius: 14px; background: var(--secondary); color: white; padding: 12px; min-width: 0; }
+.account-payments { padding: 0; list-style: none; display: grid; gap: 5px; }
+.account-payment { justify-content: space-between; padding: 20px; }
+.payment-amount,.stat-card strong { color: #f04a1d; font-size: 18px; }
+.account-payment__info { width: 100%; display: flex; justify-content: space-between; gap: 8px; }
+.account-payment time,.billing-per-month { color: #999; }
+.stat-card { justify-content: space-between; }
+.stat-icon { position: absolute; right: 16px; top: 16px; width: 24px; height: 24px; background: url("../assets/froxy/stat-icons.svg") no-repeat; }
+.stat-methods { background-position: -24px 0; }
+.referral-stats + .account-action { margin-top: auto; }
+.account-action:disabled { opacity: .68; }
+.billing-heading p { max-width: 290px; margin-inline: auto; }
+.billing-purchase .billing-title span { display: block; }
+.billing-purchase .billing-body { flex: 1; display: flex; flex-direction: column; }
+.billing-device {
+  background: none; margin-top: max(22px, calc(var(--panel-y) - var(--head) - var(--title-size) * 1.8 - 45px));
+}
+.billing-device-heading { display: flex; align-items: center; justify-content: space-between; padding-inline: 4px 0; }
+.billing-device-heading label,.billing-display { font: 500 14px/1.05 var(--display); letter-spacing: -.02em; }
+.billing-count { font: 500 30px/1 var(--display); letter-spacing: -.04em; }
+.billing-range {
+  --thumb: clamp(42px,6.57cqh,56px);
+  --stop: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--range-ratio));
+  display: block; appearance: none; -webkit-appearance: none; height: var(--thumb);
+  width: calc(100% + var(--pad) * 2); margin: clamp(14px,2.4cqh,21px) calc(-1 * var(--pad)) 0;
+  background: linear-gradient(90deg, transparent, var(--accent) var(--stop), transparent var(--stop)),
+              repeating-linear-gradient(90deg,transparent 0 21px,#333 22px 23px) center / 100% 16px no-repeat, #171717;
+  border: none; cursor: pointer; touch-action: pan-y;
+}
+.billing-range::-webkit-slider-thumb {
+  appearance: none; width: var(--thumb); height: var(--thumb); border-radius: 50%; border: 3px solid var(--accent);
+  background: white url("../assets/froxy/slider.svg") center/20px no-repeat;
+}
+.billing-range::-moz-range-thumb { box-sizing: border-box; width: var(--thumb); height: var(--thumb); border-radius: 50%; border: 3px solid var(--accent); background: white url("../assets/froxy/slider.svg") center/20px no-repeat; }
+.billing-range-legend { display: flex; justify-content: space-between; color: #999; font-size: 10px; margin-top: 8px; }
+.billing-plans { margin-top: auto; padding-top: 12px; }
+.billing-plan {
+  position: relative; border: 1px solid transparent; border-radius: 20px; padding: 14px clamp(14px,4.8cqw,20px);
+  min-height: clamp(82px,12.9cqh,116px); display: grid; align-content: center; gap: 7px; text-align: left;
+}
+.billing-plan[aria-pressed=true],.billing-method[aria-pressed=true] { border-color: #444; }
+.billing-period,.billing-per-month { font: 400 14px/1 var(--display); letter-spacing: -.03em; }
+.billing-price { font: 500 24px/1.12 var(--display); letter-spacing: -.04em; }
+.billing-dot { position: absolute; right: 15px; top: 15px; width: 22px; height: 22px; border: 1px solid #3c3c3c; border-radius: 50%; }
+[aria-pressed=true] > .billing-dot { border-color: white; }
+[aria-pressed=true] > .billing-dot::after { content: ""; position: absolute; inset: 4px; background: var(--accent); border-radius: inherit; }
+.billing-purchase .billing-footer { margin-top: 10px; }
+.billing-btn .billing-display { font-size: 18px; }
+.billing-totals { display: inline-flex; gap: 10px; align-items: baseline; }
+.billing-totals s { opacity: .48; }
+.billing-method-content,.checkout-body,.payment-cards { display: grid; align-content: start; gap: 5px; }
+.billing-empty,.billing-field { min-height: var(--tile-h); margin: 0; }
+.billing-empty { display: grid; place-items: center; color: #929292; text-align: center; }
+.billing-methods .billing-empty { text-transform: uppercase; }
+.billing-available,.billing-empty .billing-display { font-size: 13px; }
+.billing-field { display: flex; flex-direction: column; justify-content: space-between; gap: 15px; }
+.billing-field p { color: #aaa; }
+.billing-add { padding-inline: 20px; }
+.billing-plus { border-radius: 50%; width: 22px; height: 22px; background: var(--accent); font: 19px/21px var(--text); text-align: center; }
+.billing-method-list { display: flex; gap: 5px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.billing-method { flex: 0 0 100%; padding: 18px; justify-content: space-between; border: 1px solid transparent; scroll-snap-align: start; }
+.billing-method strong { font-weight: 700; font-style: italic; }
+.payment-label { display: inline-flex; gap: 10px; align-items: center; }
+.payment-label[data-method]::before { content: ""; flex: none; width: 16px; height: 16px; background: url("../assets/froxy/payment-icons.svg") no-repeat; }
+.payment-label[data-method=crypto]::before { background-position: -16px 0; }
+.payment-mir { display: block; width: 30px; height: 16px; font-size: 0; background: url("../assets/froxy/payment-icons.svg") -32px 0 no-repeat; }
+.billing-method-list[data-multiple=true] .billing-method { flex-basis: 58%; }
+.billing-methods:has(.billing-method) .billing-body { margin-top: max(26px,calc(var(--panel-y) - var(--head) + 1px)); }
+.billing-switch::before { content: "Выключено"; opacity: .72; }
+[aria-checked=true] .billing-switch::before { content: "Включено"; }
+.card-digits { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 2px; color: #b6b6b6; }
+.card-digits span { padding: 8px clamp(6px,2.6cqw,12px); border-radius: 25px; background: var(--secondary); text-align: center; white-space: nowrap; font-size: clamp(11px,3.55cqw,14px); }
+.billing-add-method .billing-footer button::after { content: ""; background: url("../assets/froxy/action-icons.svg") -96px 0 no-repeat; width: 24px; height: 24px; }
+.billing-tabs { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; border-radius: 100px; padding: 2px; }
+.billing-tabs button { border-radius: 100px; min-height: 38px; }
+.billing-tabs [aria-pressed=true] { background: white; color: #d4350f; }
+.billing-checkout .billing-title { text-wrap: balance; }
+.billing-checkout .billing-dismiss { min-height: 35px; }
+.checkout-summary { display: grid; gap: 12px; }
+.checkout-summary div,.billing-confirm dl div { display: flex; justify-content: space-between; gap: 8px; }
+.checkout-summary dt,.billing-confirm dt { color: #aaa; }
+.checkout-notice { margin-top: 10px; text-align: center; }
+.checkout-error:empty,.promo-feedback:empty,.entry-feedback:empty { display: none; }
+.checkout-error,.entry-feedback,.promo-feedback { color: #ffb79d; text-align: center; }
+.promo-form,.entry-form { margin-top: auto; display: grid; gap: 12px; }
+.promo-form { flex: 1; padding-top: 36px; }
+.promo-field { display: grid; align-content: start; align-self: start; gap: 12px; }
+.promo-form button { align-self: end; }
+.entry-screen header .brand-mark { margin-bottom: 24px; }
+.entry-screen .entry-form { padding-bottom: max(24px, var(--safe-b)); }
+.entry-submit { justify-content: center; }
+.entry-submit:disabled { opacity: .55; }
+.entry-agreement { display: flex; justify-content: center; align-items: center; gap: 7px; }
+.entry-agreement input { accent-color: var(--accent); width: 18px; height: 18px; }
+.entry-terms-link a { text-decoration: underline; }
+dialog { width: min(360px, calc(100vw - 32px)); max-height: 85dvh; border: 1px solid #424242; border-radius: 24px; padding: 24px; background: var(--panel); color: white; }
+dialog::backdrop { background: #000a; }
+.setup-sheet-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.setup-sheet-close { font-size: 26px; }
+.setup-sheet-copy,.billing-confirm-inner p { line-height: 1.4; margin-block: 15px; color: var(--muted); }
+.setup-choices,.billing-confirm-inner { display: grid; gap: 8px; }
+.setup-choice { display: flex; gap: 12px; align-items: center; border-radius: 14px; padding: 13px; background: var(--secondary); }
+.setup-choice svg { width: 22px; height: 22px; }
+.setup-choice.is-current { outline: 1px solid var(--accent); }
+.billing-confirm-inner dl { display: grid; gap: 8px; padding-top: 12px; }
+.billing-dismiss { padding: 8px; color: var(--muted); }
+.copy-dialog label { display: grid; gap: 10px; }
+.copy-dialog button { border-radius: 18px; padding: 10px 20px; margin-top: 10px; }
+@container app (max-height: 720px) {
+  #view { --head: max(calc(var(--safe-t) + 10px), 7.5cqh); }
+  .account-avatar { margin-bottom: 10px; }
+  .region-card { padding: 16px 20px; }
+  .billing-plan { gap: 4px; }
+}
+@container app (max-height: 600px) {
+  #view > section { gap: 8px; }
+  .home-middle { flex-basis: 110px; }
+  .art { flex-basis: 105px; }
+  .billing-plan { min-height: 76px; }
+  .account-screen--profile .account-grid { margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation: none !important; transition-duration: 0s !important; }
+}
+.nav-glyph { display: block; flex: none; width: 28px; height: 28px; }
+.action-icon { display: inline-block; flex: none; width: 24px; height: 24px; background: url("../assets/froxy/action-icons.svg") 0 0 / 240px 24px no-repeat; }
+.action-copy { background-position: -24px 0; }
+.action-chat { background-position: -48px 0; }
+.action-plus { background-position: -72px 0; }
+.action-next { background-position: -96px 0; }
+.action-done { background-position: -120px 0; }
+.action-monitor { background-position: -144px 0; }
+.action-android { background-position: -168px 0; }
+.action-play { background-position: -192px 0; }
+.action-appstore { background-position: -216px 0; }
+.billing-method-content,.checkout-body { --header-used: 64px; }
+.referral-hint { margin: auto 0 15px; color: var(--muted); text-align: center; }
+.billing-confirm > h2 { margin-bottom: 16px; }
