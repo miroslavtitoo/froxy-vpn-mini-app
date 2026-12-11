@@ -1,33 +1,13 @@
 <!doctype html>
-<!-- FROXY static prototype -->
-<html lang="ru" data-brand="froxy">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#151515">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <title>FROXY VPN</title>
-  <link rel="icon" href="./assets/froxy/icon.svg">
-  <link rel="preload" href="./assets/froxy/medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/froxy/text.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/froxy/tile-icons.svg" as="image">
-  <link rel="preload" href="./assets/froxy/action-icons.svg" as="image">
-  <link rel="preload" href="./assets/froxy/lock-small.webp" as="image" fetchpriority="low">
-  <link rel="preload" href="./assets/froxy/beacon-small.webp" as="image" fetchpriority="low">
-  <link rel="stylesheet" href="./src/froxy.css?v=53a83d0ad2e3">
-  <script type="module" src="./src/froxy-art.js?v=53a83d0ad2e3"></script>
-  <link rel="stylesheet" href="./src/scenarios.css?v=53a83d0ad2e3">
+  <script src="./redirect.js"></script>
 </head>
-<body>
-  <div id="app" class="app" data-entry>
-    <button id="back" class="shell-back" type="button" aria-label="Назад" hidden>← Назад</button>
-    <main id="view" tabindex="-1"></main>
-    <nav id="navigation" aria-label="Основная навигация" hidden></nav>
-    <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-  </div>
-  <noscript>Для работы FROXY VPN включите JavaScript в браузере.</noscript>
-  <script type="module" src="./src/boot.js?v=53a83d0ad2e3"></script>
-</body>
+<body><a href="https://5.129.234.110/">Открыть FROXY VPN</a></body>
 </html>
