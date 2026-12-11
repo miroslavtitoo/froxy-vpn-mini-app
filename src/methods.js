@@ -1,5 +1,5 @@
-import { froxy } from './brand.js?v=93a8815247b9';
-import { cardFields } from './billing.js?v=93a8815247b9';
+import { froxy } from './brand.js?v=53a83d0ad2e3';
+import { cardFields } from './billing.js?v=53a83d0ad2e3';
 
 // Payment method examples belong only to the current prototype session.
 const labels = { card: 'Карта', sbp: 'СБП', crypto: 'Crypto' };

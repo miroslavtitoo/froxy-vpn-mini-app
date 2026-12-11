@@ -12,9 +12,13 @@
   <link rel="icon" href="./assets/froxy/icon.svg">
   <link rel="preload" href="./assets/froxy/medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/froxy/text.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./src/froxy.css?v=93a8815247b9">
-  <script type="module" src="./src/froxy-art.js?v=93a8815247b9"></script>
-  <link rel="stylesheet" href="./src/scenarios.css?v=93a8815247b9">
+  <link rel="preload" href="./assets/froxy/tile-icons.svg" as="image">
+  <link rel="preload" href="./assets/froxy/action-icons.svg" as="image">
+  <link rel="preload" href="./assets/froxy/lock-small.webp" as="image" fetchpriority="low">
+  <link rel="preload" href="./assets/froxy/beacon-small.webp" as="image" fetchpriority="low">
+  <link rel="stylesheet" href="./src/froxy.css?v=53a83d0ad2e3">
+  <script type="module" src="./src/froxy-art.js?v=53a83d0ad2e3"></script>
+  <link rel="stylesheet" href="./src/scenarios.css?v=53a83d0ad2e3">
 </head>
 <body>
   <div id="app" class="app" data-entry>
@@ -24,6 +28,6 @@
     <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   </div>
   <noscript>Для работы FROXY VPN включите JavaScript в браузере.</noscript>
-  <script type="module" src="./src/boot.js?v=93a8815247b9"></script>
+  <script type="module" src="./src/boot.js?v=53a83d0ad2e3"></script>
 </body>
 </html>

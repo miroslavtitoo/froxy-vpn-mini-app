@@ -1,5 +1,5 @@
-import { plans, planPrice, monthsLabel, devicesLabel, formatNumber } from './pricing.js?v=93a8815247b9';
-import { froxy } from './brand.js?v=93a8815247b9';
+import { plans, planPrice, monthsLabel, devicesLabel, formatNumber } from './pricing.js?v=53a83d0ad2e3';
+import { froxy } from './brand.js?v=53a83d0ad2e3';
 
 export const cardFields = '<strong class="billing-display">Данные карты</strong><div class="card-digits" aria-label="Образец карты"><span>0000 0000 0000 0000</span><span>ММ/ГГ</span><span>000</span></div>';
 
@@ -129,7 +129,7 @@ function updateTotals(button, amount, months, devices) {
   const fullPrice = planPrice(plans[0], devices) * months;
   const comparison = button.querySelector('s');
   comparison.textContent = formatNumber.format(fullPrice) + '₽';
-  comparison.hidden = fullPrice === amount;
+  comparison.hidden = fullPrice <= amount;
 }
 
 function selectedOrder(state) {
@@ -285,6 +285,17 @@ function promoView(screen, ctx) {
   const input = form.elements.code;
   const submit = form.querySelector('button');
   const feedback = form.querySelector('.promo-feedback');
+  if (ctx.offer) {
+    const terms = document.createElement('p');
+    terms.className = 'promo-terms';
+    const link = document.createElement('a');
+    link.href = ctx.offer.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'условия оферты';
+    terms.append('Нажимая «Активировать», вы принимаете ', link, '.');
+    submit.before(terms);
+  }
   submit.querySelector('strong').textContent = ctx.user.id ? 'Активировать' : 'Войти с помощью Telegram';
   if (!ctx.user.id) {
     input.disabled = true;
@@ -299,7 +310,7 @@ function promoView(screen, ctx) {
     submit.disabled = true;
     input.readOnly = true;
     feedback.textContent = 'Проверяем промокод…';
-    try { await ctx.redeem(code); }
+    try { await ctx.redeem(code, ctx.offer?.version); }
     catch (error) {
       feedback.textContent = error.message;
       input.focus();

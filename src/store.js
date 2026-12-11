@@ -1,9 +1,9 @@
 // This module replaces the network account adapter only in the static build.
-import { installMenu } from './scenarios.js?v=93a8815247b9';
-import { previewScope } from './telegram.js?v=93a8815247b9';
-import { plans, planPrice } from '../src/pricing.js?v=93a8815247b9';
-import { froxy, brandName } from './brand.js?v=93a8815247b9';
-export { getPreferredMethod, mountPreviewMethods, renderPaymentCards } from './methods.js?v=93a8815247b9';
+import { installMenu } from './scenarios.js?v=53a83d0ad2e3';
+import { previewScope } from './telegram.js?v=53a83d0ad2e3';
+import { plans, planPrice } from '../src/pricing.js?v=53a83d0ad2e3';
+import { froxy, brandName } from './brand.js?v=53a83d0ad2e3';
+export { getPreferredMethod, mountPreviewMethods, renderPaymentCards } from './methods.js?v=53a83d0ad2e3';
 
 const day = 86400000;
 const initial = new URLSearchParams(location.search);
@@ -110,9 +110,7 @@ export const scenarios = {
     restore();
     if (initial.get('controls') !== '0') installMenu(() => !isActive(account.subscription) ? 'inactive' :
       Date.parse(account.subscription.expires) <= Date.now() + 7 * day ? 'expiring' : 'active');
-    const page = initial.get('page');
-    if (froxy && (page === 'welcome' || (!page && !preset))) actions.showSignIn('', account.subscription);
-    else openAccount(account);
+    openAccount(account);
   },
   enter() {
     return openAccount(restore());

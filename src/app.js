@@ -1,14 +1,14 @@
-import { mountBilling } from './billing.js?v=93a8815247b9';
-import { plans, formatNumber } from './pricing.js?v=93a8815247b9';
-import { mountProfile } from './profile.js?v=93a8815247b9';
-import { renderSetup } from './setup.js?v=93a8815247b9';
-import * as accountSource from './store.js?v=93a8815247b9';
-import { config, applyPublicConfig } from './config.js?v=93a8815247b9';
-import { acceptTerms, hasConsent, renderEntry } from './entry.js?v=93a8815247b9';
-import { initTelegram, openExternalLink, setTelegramBack, telegramInitData } from './telegram.js?v=93a8815247b9';
-import { createAmbient } from './ambient.js?v=93a8815247b9';
-import { createHomeVideo } from './home-video.js?v=93a8815247b9';
-import { froxy, brandName, brandLogo, froxyArt } from './brand.js?v=93a8815247b9';
+import { mountBilling } from './billing.js?v=53a83d0ad2e3';
+import { plans, formatNumber } from './pricing.js?v=53a83d0ad2e3';
+import { mountProfile } from './profile.js?v=53a83d0ad2e3';
+import { renderSetup } from './setup.js?v=53a83d0ad2e3';
+import * as accountSource from './store.js?v=53a83d0ad2e3';
+import { config, applyPublicConfig } from './config.js?v=53a83d0ad2e3';
+import { renderEntry } from './entry.js?v=53a83d0ad2e3';
+import { initTelegram, openExternalLink, setTelegramBack, telegramInitData } from './telegram.js?v=53a83d0ad2e3';
+import { createAmbient } from './ambient.js?v=53a83d0ad2e3';
+import { createHomeVideo } from './home-video.js?v=53a83d0ad2e3';
+import { froxy, brandName, brandLogo, froxyArt } from './brand.js?v=53a83d0ad2e3';
 
 const { api, isActive, scenarios } = accountSource;
 const shell = document.querySelector('#app');
@@ -55,6 +55,7 @@ let checkingAccount = false;
 let displayedPhase;
 let configReady = false;
 let currentRoute;
+let lastRecordedScreen;
 let landingRoute;
 let toastTimer;
 let toastFrame;
@@ -316,9 +317,10 @@ function render(route, moveFocus = false) {
       return updated.payments[0];
     } : undefined,
     signIn: () => showSignIn(),
-    redeem: async code => {
+    offer: froxy && !scenarios && user.id ? { url: config.offerUrl, version: config.offerVersion } : null,
+    redeem: async (code, offerVersion) => {
       let updated;
-      try { updated = await api('redeem', { code, expectedUserId: Number(accountId) }); }
+      try { updated = await api('redeem', { code, expectedUserId: Number(accountId), offerVersion }); }
       catch (error) {
         if (error.status === 401 && user?.id === accountId) showSignIn('Войдите снова для активации промокода.');
         throw error;
@@ -338,6 +340,10 @@ function render(route, moveFocus = false) {
     else if (route === 'setup' || route === 'setup/devices' || route.startsWith('guide/')) view.replaceChildren(renderSetup(route, ctx));
     else mountProfile(view, route, ctx);
     view.dataset.route = route;
+    if (froxy && user?.id && lastRecordedScreen !== user.id + ':' + route) {
+      track('screen');
+      lastRecordedScreen = user.id + ':' + route;
+    }
     view.scrollTop = 0;
     if (moveFocus) view.focus({ preventScroll: true });
     const title = view.querySelector('h1')?.textContent?.trim().replace(/\s+/g, ' ');
@@ -359,6 +365,24 @@ function render(route, moveFocus = false) {
     refreshTimer = setTimeout(() => render(currentRoute), Math.min(2147483647, boundary + 20));
   }
 }
+
+function track(kind, value) {
+  if (froxy && user?.id) accountSource.recordActivity?.({ route: view.dataset.route, kind, value, expectedUserId: Number(user.id) });
+}
+view.addEventListener('click', event => {
+  const target = event.target.closest('button,a');
+  if (!target) return;
+  if (target.dataset.plan) track('plan', Number(target.dataset.plan));
+  else if (target.dataset.method) track('method', target.dataset.method);
+  else if (target.matches('[data-connect]')) track('connect');
+  else if (target.matches('[data-pay]')) track('pay');
+  else if (target.matches('.home-promo,[data-redeem]')) track('redeem');
+  else if (target.querySelector('.action-copy') || target.matches('.account-id,.account-link')) track('copy');
+  else if (target.matches('a[target="_blank"]')) track('external');
+}, true);
+view.addEventListener('change', event => {
+  if (event.target.matches('.billing-range')) track('devices', Math.round(event.target.valueAsNumber));
+});
 
 // Coordinates stay in the backdrop's space, including in Telegram's shorter sheet.
 function backdropPoint(clientX, clientY) {
@@ -466,7 +490,7 @@ if (!Number.isInteger(history.state?.fastDepth)) {
   history.replaceState({ ...history.state, fastDepth: 0 }, '');
 }
 if (froxy) setAmbient(true);
-renderEntry(view, { loading: true });
+if (!scenarios) renderEntry(view, { loading: true });
 let telegramLaunch = false;
 let telegramUser = null;
 
@@ -478,7 +502,7 @@ function setAccount(data) {
 
 async function openAccount(data) {
   setAccount(data);
-  landingRoute = isActive(data.subscription) ? 'home' : 'purchase';
+  landingRoute = froxy || isActive(data.subscription) ? 'home' : 'purchase';
   const route = routeFromUrl(landingRoute);
   history.replaceState({ ...history.state, fastDepth: 0 }, '', urlFor(route));
   if (homeVideo && route === 'home' && shell.hasAttribute('data-entry')) {
@@ -521,29 +545,13 @@ async function loadConfig() {
 }
 
 async function login() {
-  if (!configReady) {
-    await loadConfig();
-    if (froxy) { showSignIn('Ознакомьтесь с условиями и подтвердите вход.'); return; }
-  }
+  if (!configReady) await loadConfig();
   const initData = telegramInitData();
   if (!initData) {
     if (!telegramLaunch && (config.telegramAppUrl || !froxy)) { location.assign(config.telegramAppUrl || 'https://t.me/vpnfst_bot?startapp'); return; }
     throw new Error('Для входа откройте приложение из чата с ботом ' + brandName + ' в Telegram.');
   }
-  let data;
-  try { data = await api('session', froxy ? { initData, offerVersion: config.offerVersion } : { initData }); }
-  catch (error) {
-    if (froxy && error.status === 400) {
-      const previousVersion = config.offerVersion;
-      await loadConfig();
-      if (previousVersion !== config.offerVersion) {
-        showSignIn('Условия использования обновились. Ознакомьтесь с новой редакцией.');
-        return;
-      }
-    }
-    throw error;
-  }
-  if (froxy) acceptTerms(data.user);
+  const data = await api('session', { initData });
   return openAccount(data);
 }
 
@@ -575,7 +583,7 @@ async function start() {
     loadConfig(),
     initTelegram({ onBack: back, onLaunch: value => { telegramLaunch = value; }, onUser: value => { telegramUser = value; } }),
   ]);
-  if (configReady && telegramInitData() && (!froxy || (telegramUser && hasConsent(telegramUser)))) {
+  if (configReady && telegramInitData()) {
     try { await login(); return; }
     catch (error) {
       if (error.status === 401) {
@@ -591,10 +599,12 @@ async function start() {
   if (configReady && !telegramLaunch) {
     try {
       const data = await api('account');
-      if (!froxy || hasConsent(data.user)) { openAccount(data); return; }
-    } catch { /* Without an authenticated session the public entry screen is available. */ }
+      openAccount(data); return;
+    } catch (error) {
+      if (froxy && error.status === 401) { openAccount(accountSource.guestAccount); return; }
+    }
   }
   showSignIn(!froxy && telegramLaunch ? 'Не удалось войти. Откройте FAST заново из Telegram.' : '');
 }
-if (scenarios) scenarios.start({ openAccount, showSignIn });
+if (scenarios) scenarios.start({ openAccount });
 else start();

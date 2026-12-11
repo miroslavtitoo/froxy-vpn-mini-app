@@ -1,4 +1,4 @@
-import { initTelegram } from './telegram.js?v=93a8815247b9';
+import { initTelegram } from './telegram.js?v=53a83d0ad2e3';
 document.documentElement.dataset.preview = '';
 initTelegram();
 // Keep only controls that belong to this prototype in its navigation URLs.
@@ -9,4 +9,4 @@ for (const key of ['page', 'state', 'controls']) {
   if (value) clean.searchParams.set(key, value);
 }
 history.replaceState(history.state, '', clean);
-await import('./app.js?v=93a8815247b9');
+await import('./app.js?v=53a83d0ad2e3');

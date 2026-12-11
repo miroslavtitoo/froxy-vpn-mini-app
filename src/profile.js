@@ -1,7 +1,7 @@
 const sessionStorage = { getItem() { return null; }, setItem() {} };
-import { config } from './config.js?v=93a8815247b9';
-import { froxy, brandName, froxyArt } from './brand.js?v=93a8815247b9';
-import { plans } from './pricing.js?v=93a8815247b9';
+import { config } from './config.js?v=53a83d0ad2e3';
+import { froxy, brandName, froxyArt } from './brand.js?v=53a83d0ad2e3';
+import { plans } from './pricing.js?v=53a83d0ad2e3';
 
 const svgPaths = {
   copy: '<path d="M5 3h12v2H7v13H5z"/><path d="M9 7h12v14H9z"/>',

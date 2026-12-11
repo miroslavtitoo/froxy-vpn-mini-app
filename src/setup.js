@@ -1,5 +1,5 @@
 const sessionStorage = { getItem() { return null; }, setItem() {} };
-import { froxy, brandName, froxyArt } from './brand.js?v=93a8815247b9';
+import { froxy, brandName, froxyArt } from './brand.js?v=53a83d0ad2e3';
 
 const platforms = {
   android: {
